@@ -1,131 +1,96 @@
 # IMDb Top 250 Movies Analysis
 
-A comprehensive data analysis project that scrapes and analyzes IMDb's Top 250 movies, featuring web scraping, data visualization, and statistical analysis.
+A Python data analysis project that collects, cleans, and explores IMDb Top 250 movie data. The project combines web scraping, structured data export, exploratory analysis, and visualization to uncover trends in ratings, release years, rankings, and movie distribution across decades.
+
+## Overview
+
+This project demonstrates a complete data workflow: extracting data from the web, preparing it for analysis, saving it as a reusable dataset, and generating insights through Python notebooks and visualizations.
 
 ## Features
 
-- **Web Scraping**: Automated extraction of movie data from IMDb's Top 250 chart
-- **Data Analysis**: Statistical analysis of movie ratings, years, and trends
-- **Visualization**: Interactive charts and graphs using matplotlib and seaborn
-- **Robust Architecture**: Multiple extraction methods with fallback mechanisms
-- **Clean Data Export**: Structured CSV output for further analysis
+- IMDb Top 250 movie data scraping
+- Multiple extraction strategies for more robust scraping
+- Data cleaning and validation
+- CSV export for reusable analysis
+- Rating and ranking analysis
+- Decade-based trend exploration
+- Visualization with Matplotlib and Seaborn
+- Logging and error handling in the scraper
+- Basic test structure for scraper validation
 
-## Project Overview
+## Tech Stack
 
-This project demonstrates:
-- Web scraping with BeautifulSoup and requests
-- Data manipulation and analysis with pandas
-- Statistical analysis and descriptive statistics
-- Multiple chart types for data exploration
-- Detailed logging and error reporting code architecture
-- Data cleaning and preprocessing techniques
-
-## Technologies Used
-
-- **Python 3.8+**
-- **BeautifulSoup4** - HTML parsing and web scraping
-- **Requests** - HTTP library for web requests
-- **Pandas** - Data manipulation and analysis
-- **Matplotlib & Seaborn** - Data visualization
-- **Jupyter Notebook** - Interactive analysis environment
+- Python 3.8+
+- BeautifulSoup4
+- Requests
+- Pandas
+- Matplotlib
+- Seaborn
+- Jupyter Notebook
+- Pytest
 
 ## Project Structure
 
-```
+```text
 IMDB_analysis/
-├── README.md                 # Project documentation
-├── requirements.txt          # Python dependencies
-├── .gitignore              # Git ignore file
-├── imdb_scraper.py         # Web scraping module
-├── IMDB_analysis.ipynb     # Data analysis notebook
-├── imdb_top_250_movies.csv # Scraped dataset
-├── tests/                  # Unit tests
+├── README.md
+├── requirements.txt
+├── .gitignore
+├── imdb_scraper.py
+├── IMDB_analysis.ipynb
+├── imdb_top_250_movies.csv
+├── tests/
 │   └── test_scraper.py
-└── data/                   # Data directory
+└── data/
     └── imdb_top_250_movies.csv
 ```
 
-## Quick Start
+## Getting Started
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd IMDB_analysis
-   ```
+### Installation
 
-2. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
+```bash
+git clone https://github.com/johnnnys3/IMDB_analysis.git
+cd IMDB_analysis
+pip install -r requirements.txt
+```
 
-3. **Run the scraper**
-   ```bash
-   python imdb_scraper.py
-   ```
+### Run the Scraper
 
-4. **Explore the analysis**
-   ```bash
-   jupyter notebook IMDB_analysis.ipynb
-   ```
+```bash
+python imdb_scraper.py
+```
 
-## Analysis Highlights
+### Explore the Analysis
 
-- **Rating Distribution**: Analysis of IMDb rating patterns
-- **Temporal Trends**: Movie release trends across decades
-- **Rank-Rating Correlation**: Statistical relationship between rankings and ratings
-- **Decade Comparisons**: Rating distribution by time periods
+```bash
+jupyter notebook IMDB_analysis.ipynb
+```
 
-## Testing
+### Run Tests
 
-Run the test suite:
 ```bash
 python -m pytest tests/
 ```
 
-## Key Features Demonstrated
+## Analysis Areas
 
-- **Robust Web Scraping**: Handles website structure changes with fallback methods
-- **Data Cleaning**: Proper data type conversion and validation
-- **Statistical Analysis**: Correlation analysis and descriptive statistics
-- **Visualization**: Multiple chart types for data exploration
-- **Error Handling**: Comprehensive exception handling throughout
+- Rating distribution across the Top 250 list
+- Relationship between ranking and rating
+- Movie release trends by decade
+- Frequency of highly rated movies across time periods
+- Patterns in the composition of IMDb's top-ranked films
 
-## Configuration
+## Portfolio Value
 
-The scraper includes:
-- Custom user-agent headers to avoid blocking
-- Multiple data extraction strategies
-- Configurable output formats
-- Detailed logging and error reporting
+This project demonstrates Python scripting, web scraping, data cleaning, exploratory data analysis, visualization, file export, and project organization. It is useful as a compact portfolio project for data analysis and data engineering fundamentals.
 
-## Sample Insights
+## Responsible Scraping Note
 
-- Strong negative correlation (-0.95) between rank and rating
-- 1990s represented most frequently in top 250
-- Rating distribution clusters between 8.6-9.3
-- Clear decade-based rating patterns
+This project is for educational use. Always respect website terms of service, robots.txt rules, and responsible scraping practices.
 
-## Contributing
+## Contact
 
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Open a Pull Request
-
-## License
-
-This project is for educational purposes. Please respect IMDb's terms of service when using the scraper.
-
-## Project Goals
-
-This project was designed to showcase:
-- Full-stack data engineering skills
-- Web scraping expertise
-- Data analysis and visualization capabilities
-- Clean, maintainable code architecture
-- Professional project organization
-
----
-
-**Note**: This project is for educational demonstration. Always respect website terms of service and robots.txt when scraping data.
+**John Kessie**  
+GitHub: [johnnnys3](https://github.com/johnnnys3)  
+Email: johnkessie04@gmail.com
