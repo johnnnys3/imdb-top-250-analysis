@@ -1,5 +1,10 @@
 # IMDb Top 250 Movies Analysis
 
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
+![License](https://img.shields.io/badge/license-unspecified-lightgrey)
+
 A Python data analysis project that collects, cleans, and explores IMDb Top 250 movie data. The project combines web scraping, structured data export, exploratory analysis, and visualization to uncover trends in ratings, release years, rankings, and movie distribution across decades.
 
 ## Overview
@@ -94,3 +99,7 @@ This project is for educational use. Always respect website terms of service, ro
 **John Kessie**  
 GitHub: [johnnnys3](https://github.com/johnnnys3)  
 Email: johnkessie04@gmail.com
+
+## License
+
+No license specified.
