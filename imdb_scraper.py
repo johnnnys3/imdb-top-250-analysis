@@ -56,6 +56,10 @@ def get_imdb_data(url: str, headers: Dict[str, str]) -> Optional[str]:
         # Print the error and return None if any request-related exception occurs
         logger.error(f"Request failed: {e}")
         return None
+    except Exception as e:
+        # Last-resort guard so an unexpected error never crashes the scraper
+        logger.error(f"Unexpected error while fetching {url}: {e}")
+        return None
     # Return the HTML content of the page
     return response.text
 
@@ -179,7 +183,9 @@ def save_to_csv(data: List[Dict[str, Union[str, int]]], filename: str) -> Option
     """
     try:
         # Create data directory if it doesn't exist
-        os.makedirs(os.path.dirname(filename), exist_ok=True)
+        directory = os.path.dirname(filename)
+        if directory:
+            os.makedirs(directory, exist_ok=True)
         
         # Convert the list of dictionaries to a pandas DataFrame
         df = pd.DataFrame(data)
