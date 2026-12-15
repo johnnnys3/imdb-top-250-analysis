@@ -15,7 +15,8 @@ from imdb_scraper import (
     get_imdb_data,
     parse_imdb_data,
     extract_movie_data_directly,
-    save_to_csv
+    save_to_csv,
+    main
 )
 
 
@@ -227,6 +228,28 @@ class TestDataValidation(unittest.TestCase):
         
         self.assertEqual(len(result), 1)
         self.assertEqual(result[0]["year"], "N/A")  # Should fall back to "N/A"
+
+
+class TestMainExitCode(unittest.TestCase):
+    """main() must report failure so a failed scrape is not mistaken for success."""
+
+    @patch("imdb_scraper.get_imdb_data", return_value=None)
+    def test_main_returns_1_when_html_cannot_be_fetched(self, _mock_fetch):
+        self.assertEqual(main(), 1)
+
+    @patch("imdb_scraper.save_to_csv", return_value=None)
+    @patch("imdb_scraper.extract_movie_data_directly",
+           return_value=[{"rank": 1, "title": "T", "year": "1994", "rating": "9.3", "url": "u"}])
+    @patch("imdb_scraper.get_imdb_data", return_value="<html></html>")
+    def test_main_returns_1_when_saving_fails(self, _fetch, _extract, _save):
+        self.assertEqual(main(), 1)
+
+    @patch("imdb_scraper.save_to_csv", return_value=pd.DataFrame({"rating": [9.3]}))
+    @patch("imdb_scraper.extract_movie_data_directly",
+           return_value=[{"rank": 1, "title": "T", "year": "1994", "rating": "9.3", "url": "u"}])
+    @patch("imdb_scraper.get_imdb_data", return_value="<html></html>")
+    def test_main_returns_0_on_success(self, _fetch, _extract, _save):
+        self.assertEqual(main(), 0)
 
 
 if __name__ == "__main__":

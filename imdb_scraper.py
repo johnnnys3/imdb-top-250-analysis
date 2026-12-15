@@ -4,6 +4,7 @@ import pandas as pd  # For creating and manipulating dataframes, and saving to C
 from bs4 import BeautifulSoup  # For parsing HTML and extracting data
 import re  # For using regular expressions to extract specific patterns
 import os  # For file path operations
+import sys  # For returning a non-zero exit status on failure
 import logging  # For logging operations and error tracking
 from typing import List, Dict, Optional, Union  # For type hints
 
@@ -205,9 +206,12 @@ def save_to_csv(data: List[Dict[str, Union[str, int]]], filename: str) -> Option
         logger.error(f"Error saving data to CSV: {e}")
         return None
 
-def main():
+def main() -> int:
     """
     Main function to orchestrate the scraping process.
+
+    Returns 0 on success and 1 on any failure so callers (and the shell)
+    can tell a failed scrape from a successful one.
     """
     logger.info("Starting IMDb scraper...")
     
@@ -216,7 +220,7 @@ def main():
     if html is None:
         # Exit if we couldn't get the HTML
         logger.error("Failed to retrieve HTML content. Exiting.")
-        return
+        return 1
     
     logger.info(f"Received HTML content: {len(html)} characters")
     
@@ -231,7 +235,7 @@ def main():
         if data is None:
             # If both methods fail, we can't proceed
             logger.error("Both extraction methods failed. IMDb structure may have changed significantly.")
-            return
+            return 1
         
         # Extract data from JSON with year parsing
         movies_list = []
@@ -259,7 +263,7 @@ def main():
                 })
         except Exception as e:
             logger.error(f"Error processing JSON data: {e}")
-            return
+            return 1
 
     # Save the data to CSV
     output_file = "data/imdb_top_250_movies.csv"
@@ -281,7 +285,10 @@ def main():
                 logger.warning(f"Could not calculate rating statistics: {e}")
     else:
         logger.error("Failed to save data")
+        return 1
+
+    return 0
 
 # Standard Python idiom to ensure code runs only when executed directly (not imported)
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
