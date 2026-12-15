@@ -4,6 +4,7 @@ import pandas as pd  # For creating and manipulating dataframes, and saving to C
 from bs4 import BeautifulSoup  # For parsing HTML and extracting data
 import re  # For using regular expressions to extract specific patterns
 import os  # For file path operations
+import sys  # For returning a non-zero exit status on failure
 import logging  # For logging operations and error tracking
 from typing import List, Dict, Optional, Union  # For type hints
 
@@ -55,6 +56,10 @@ def get_imdb_data(url: str, headers: Dict[str, str]) -> Optional[str]:
     except requests.exceptions.RequestException as e:
         # Print the error and return None if any request-related exception occurs
         logger.error(f"Request failed: {e}")
+        return None
+    except Exception as e:
+        # Last-resort guard so an unexpected error never crashes the scraper
+        logger.error(f"Unexpected error while fetching {url}: {e}")
         return None
     # Return the HTML content of the page
     return response.text
@@ -179,7 +184,9 @@ def save_to_csv(data: List[Dict[str, Union[str, int]]], filename: str) -> Option
     """
     try:
         # Create data directory if it doesn't exist
-        os.makedirs(os.path.dirname(filename), exist_ok=True)
+        directory = os.path.dirname(filename)
+        if directory:
+            os.makedirs(directory, exist_ok=True)
         
         # Convert the list of dictionaries to a pandas DataFrame
         df = pd.DataFrame(data)
@@ -199,9 +206,12 @@ def save_to_csv(data: List[Dict[str, Union[str, int]]], filename: str) -> Option
         logger.error(f"Error saving data to CSV: {e}")
         return None
 
-def main():
+def main() -> int:
     """
     Main function to orchestrate the scraping process.
+
+    Returns 0 on success and 1 on any failure so callers (and the shell)
+    can tell a failed scrape from a successful one.
     """
     logger.info("Starting IMDb scraper...")
     
@@ -210,7 +220,7 @@ def main():
     if html is None:
         # Exit if we couldn't get the HTML
         logger.error("Failed to retrieve HTML content. Exiting.")
-        return
+        return 1
     
     logger.info(f"Received HTML content: {len(html)} characters")
     
@@ -225,7 +235,7 @@ def main():
         if data is None:
             # If both methods fail, we can't proceed
             logger.error("Both extraction methods failed. IMDb structure may have changed significantly.")
-            return
+            return 1
         
         # Extract data from JSON with year parsing
         movies_list = []
@@ -253,7 +263,7 @@ def main():
                 })
         except Exception as e:
             logger.error(f"Error processing JSON data: {e}")
-            return
+            return 1
 
     # Save the data to CSV
     output_file = "data/imdb_top_250_movies.csv"
@@ -275,7 +285,10 @@ def main():
                 logger.warning(f"Could not calculate rating statistics: {e}")
     else:
         logger.error("Failed to save data")
+        return 1
+
+    return 0
 
 # Standard Python idiom to ensure code runs only when executed directly (not imported)
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -3,7 +3,7 @@
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)
 ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
-![License](https://img.shields.io/badge/license-unspecified-lightgrey)
+![CI](https://github.com/johnnnys3/imdb-top-250-analysis/actions/workflows/ci.yml/badge.svg)
 
 A Python data analysis project that collects, cleans, and explores IMDb Top 250 movie data. The project combines web scraping, structured data export, exploratory analysis, and visualization to uncover trends in ratings, release years, rankings, and movie distribution across decades. For educational use only — always respect a site's terms of service and `robots.txt` before scraping.
 
@@ -30,8 +30,8 @@ A Python data analysis project that collects, cleans, and explores IMDb Top 250 
 ## Installation
 
 ```bash
-git clone https://github.com/johnnnys3/IMDB_analysis.git
-cd IMDB_analysis
+git clone https://github.com/johnnnys3/imdb-top-250-analysis.git
+cd imdb-top-250-analysis
 pip install -r requirements.txt
 ```
 
@@ -46,21 +46,17 @@ python -m pytest tests/               # Run tests
 ## Project Structure
 
 ```text
-IMDB_analysis/
+imdb-top-250-analysis/
+├── .github/workflows/ci.yml   # pytest on every push and PR
 ├── README.md
 ├── requirements.txt
-├── imdb_scraper.py
-├── IMDB_analysis.ipynb
-├── tests/
-│   └── test_scraper.py
-└── data/
-    └── imdb_top_250_movies.csv
+├── imdb_scraper.py            # scraper + CSV export
+├── imdb_top_250_movies.csv    # scraped dataset
+├── IMDB_analysis.ipynb        # exploratory analysis
+└── tests/
+    └── test_scraper.py
 ```
 
 ## Contributing
 
-Contributions are welcome. Fork the repository, create a feature branch, and open a pull request describing your changes.
-
-## License
-
-No license specified.
+Create a feature branch, run `python -m pytest tests/`, and open a pull request describing your changes.
